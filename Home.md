@@ -5,9 +5,23 @@ Simple collection of tools to generate TypeScript client files for WebApi contro
 
 ## Expose Objects to TypeScript
 You can expose POCO objects to TypeScript
-`      using (var sw = new StreamWriter(File.Create("test.ts"))) {`
-        `TypeScriptTranslator translator = new TypeScriptTranslator(sw);`
-        `translator.TranslateType(typeof(MyClass));`
-      `}`
 
-This will generate a test.ts file with MyClass Object Fields translated to it, including all its hierarchy
+```CSharp
+using (var sw = new StreamWriter(File.Create("test.ts"))) {
+    TypeScriptTranslator translator = new TypeScriptTranslator(sw);
+    translator.TranslateType(typeof(MyClass));
+}
+```
+
+This will generate a test.ts file with `MyClass` object fields translated to it, including all its hierarchy
+
+## Expose ApiControllers to TypeScript
+You can generate TypeScript Client for your WebApi Controllers
+```CSharp
+using (var sw = new StreamWriter(File.Create("test.ts"))) {
+    TypeScriptTranslator translator = new TypeScriptTranslator(sw);
+    translator.TranslateController(typeof(MyController));
+    sw.Flush();
+}
+```
+This will generate a test.ts file exposing `MyController` routes.
